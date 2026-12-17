@@ -916,6 +916,12 @@ main.transfer-fixed #phoneInput{
   padding-left:6px !important;padding-right:6px !important;
   font-size:min(calc(2.9rem * var(--fs)), calc((100vw - 70px - 40px * var(--is)) / 7.4)) !important}
 </style>
+<style id="v204-op-logo-centered">
+/* v204: operator logo centred, directly above and stuck to the يصل line, no gap. */
+#detectedOpBadge{margin:0 !important}
+#opLogoRow{margin-bottom:0 !important;padding-bottom:0 !important}
+#opLogoRow+div{margin-top:0 !important;padding-top:0 !important}
+</style>
 </head>
 <body>
 <script>
@@ -946,7 +952,7 @@ window.__previewStore = (function(){ var m={}; return {
     return function(){ var a = arguments; return impl[prop] ? impl[prop].apply(null, a) : ''; };
   }});
   var bar = document.createElement('div');
-  bar.textContent = '👁 معاينة حية تجريبية لنسخة v2026.203 — تصفح كل الصفحات، لا يتم تنفيذ أي تحويل';
+  bar.textContent = '👁 معاينة حية تجريبية لنسخة v2026.204 — تصفح كل الصفحات، لا يتم تنفيذ أي تحويل';
   bar.style.cssText = 'position:sticky;top:0;z-index:9999;background:#0F766E;color:#fff;text-align:center;font-weight:900;padding:8px;font-size:13px;font-family:sans-serif';
   document.addEventListener('DOMContentLoaded', function(){ document.body.prepend(bar); });
 })();
@@ -1012,7 +1018,7 @@ window.__previewStore = (function(){ var m={}; return {
     <section id="tab-transfer" class="space-y-2" style="font-weight:900; letter-spacing:0.01em;">
       <div class="space-y-2" style="background:transparent; border:none; box-shadow:none; padding:0;">
         <!-- Sub-Header Status Strip Below Green Line: Cloud Status + Live Delivered Units -->
-        <div class="flex items-center justify-end px-1" style="min-height:20px;"><button type="button" id="detectedOpBadge" onclick="toggleOperatorOverride()" title="اضغط للتبديل بين سيريتل وMTN" class="op-slot-empty shrink-0"></button></div>
+        <div id="opLogoRow" class="flex items-center justify-center" style="min-height:20px;margin:0;padding:0;line-height:0;"><button type="button" id="detectedOpBadge" onclick="toggleOperatorOverride()" title="اضغط للتبديل بين سيريتل وMTN" class="op-slot-empty shrink-0"></button></div>
         <div class="flex items-center justify-between gap-2 px-1 pb-0.5">
           <div id="cloudStatusDotLine" class="flex items-center gap-1.5" style="font-size:10.5px; font-weight:800; line-height:1.2;">
             <span id="cloudStatusDot" style="display:inline-block; width:7px; height:7px; border-radius:9999px; background:#94A3B8;"></span>
@@ -9291,7 +9297,7 @@ window.__previewStore = (function(){ var m={}; return {
     // release: versionCode/versionName/url). Checked at most once a day,
     // never on the transfer cloud, no forcing, dismissible per version.
     const APP_VERSION_CODE = 196;
-    const APP_VERSION_NAME = '2026.203';
+    const APP_VERSION_NAME = '2026.204';
     function maybeCheckAppUpdate() {
       try {
         const last = Number(state.settings && state.settings.lastUpdateCheckAt) || 0;
