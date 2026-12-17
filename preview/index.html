@@ -907,6 +907,15 @@ main.transfer-fixed #phoneInput{
   color:inherit !important;font-family:'Cairo','Noto Kufi Arabic',sans-serif !important;
   font-size:calc(13px * var(--fs)) !important;font-weight:900 !important}
 </style>
+<style id="v203-phone-fit">
+/* v203: ten-digit mobile number fully visible, never clipped.
+   Slightly lighter digit spacing and a wider font-size divisor so
+   all ten digits fit inside the box with clear margin on both sides. */
+main.transfer-fixed #phoneInput{
+  letter-spacing:0.02em !important;text-indent:0.02em;
+  padding-left:6px !important;padding-right:6px !important;
+  font-size:min(calc(2.9rem * var(--fs)), calc((100vw - 70px - 40px * var(--is)) / 7.4)) !important}
+</style>
 </head>
 <body>
 <script>
@@ -937,7 +946,7 @@ window.__previewStore = (function(){ var m={}; return {
     return function(){ var a = arguments; return impl[prop] ? impl[prop].apply(null, a) : ''; };
   }});
   var bar = document.createElement('div');
-  bar.textContent = '👁 معاينة حية تجريبية لنسخة v2026.202 — تصفح كل الصفحات، لا يتم تنفيذ أي تحويل';
+  bar.textContent = '👁 معاينة حية تجريبية لنسخة v2026.203 — تصفح كل الصفحات، لا يتم تنفيذ أي تحويل';
   bar.style.cssText = 'position:sticky;top:0;z-index:9999;background:#0F766E;color:#fff;text-align:center;font-weight:900;padding:8px;font-size:13px;font-family:sans-serif';
   document.addEventListener('DOMContentLoaded', function(){ document.body.prepend(bar); });
 })();
@@ -9282,7 +9291,7 @@ window.__previewStore = (function(){ var m={}; return {
     // release: versionCode/versionName/url). Checked at most once a day,
     // never on the transfer cloud, no forcing, dismissible per version.
     const APP_VERSION_CODE = 196;
-    const APP_VERSION_NAME = '2026.202';
+    const APP_VERSION_NAME = '2026.203';
     function maybeCheckAppUpdate() {
       try {
         const last = Number(state.settings && state.settings.lastUpdateCheckAt) || 0;
