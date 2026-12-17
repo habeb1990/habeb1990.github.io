@@ -511,6 +511,19 @@
     html.dark-mode #phoneDropdown .phone-similar-prefix{color:#F8FAFC !important;}
     #toastBox{background:linear-gradient(150deg,#256B54 0%,#2E9E7B 60%,#7FC8A9 135%) !important;color:#FFFFFF !important;border-color:rgba(255,255,255,.65) !important;text-shadow:0 1px 6px rgba(0,0,0,.35);}
     html[data-app-theme] #toastBox{background:linear-gradient(115deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,0) 45%),linear-gradient(150deg,var(--acc-deep) 0%,var(--acc) 55%,var(--acc2) 135%) !important;}
+    /* v207: confirmation + success/failure messages: white, black, compact */
+    #appModal.msg-compact .modal-card{background:#FFFFFF !important;background-image:none !important;color:#000000 !important;border:1.5px solid #CBD5E1 !important;box-shadow:0 10px 28px rgba(0,0,0,.25) !important;max-width:340px !important;padding:10px 12px !important;}
+    #appModal.msg-compact #modalTitle{color:#000000 !important;text-shadow:none !important;font-size:13px !important;}
+    #appModal.msg-compact .modal-card > div:first-child{border-bottom-color:#E2E8F0 !important;padding-bottom:6px !important;}
+    #appModal.msg-compact #modalBody{color:#000000 !important;font-size:12px !important;}
+    #appModal.msg-compact #modalBody *:not(button):not(button *){color:#000000 !important;}
+    #appModal.msg-compact #modalBody > div{font-size:13px !important;}
+    #appModal.msg-compact #modalBody .text-lg{font-size:15px !important;}
+    #appModal.msg-compact #modalBody .text-base{font-size:13px !important;}
+    #appModal.msg-compact #modalBody [class*="-50"],#appModal.msg-compact #modalBody [style*="background"]{background:#FFFFFF !important;background-image:none !important;}
+    #appModal.msg-compact #modalFooter{background:#FFFFFF !important;border-top-color:#E2E8F0 !important;padding-top:8px !important;}
+    #appModal.msg-compact #modalFooter button{padding:7px 16px !important;font-size:13px !important;}
+    #toastBox.msg-compact{background:#FFFFFF !important;background-image:none !important;color:#000000 !important;border:1.5px solid #CBD5E1 !important;text-shadow:none !important;font-size:13px !important;line-height:1.45 !important;padding:8px 14px !important;width:min(88vw,360px) !important;box-shadow:0 8px 22px rgba(0,0,0,.22) !important;}
     /* fixed bottom bar + tabs: theme gradient, active tab filled luminous */
     html[data-app-theme] #fixedBottomBar{background-color:var(--acc) !important;background:linear-gradient(135deg,var(--acc-deep) 0%,var(--acc) 58%,var(--acc2) 130%) !important;border-top:2px solid var(--acc2) !important;box-shadow:0 -4px 18px var(--acc-glow) !important;}
     html[data-app-theme] #bottomNavBar{border-top-color:rgba(255,255,255,.28) !important;}
@@ -2106,6 +2119,7 @@ window.__previewStore = (function(){ var m={}; return {
     });
     function showToast(msg, ms) {
       const b = document.getElementById('toastBox');
+      b.classList.toggle('msg-compact', /نجاح|فشل|تم التحويل|تم الإرسال/.test(String(msg || '')));
       b.textContent = msg;
       positionToastUnderPhone();
       b.classList.remove('hidden');
@@ -5916,6 +5930,7 @@ window.__previewStore = (function(){ var m={}; return {
 
     
     function openModal(title, bodyHtml, buttons, centerFooter) {
+      document.getElementById('appModal').classList.toggle('msg-compact', /تأكيد|نجاح|فشل/.test(String(title || '')));
       document.getElementById('modalTitle').textContent = title; document.getElementById('modalBody').innerHTML = bodyHtml;
       const f = document.getElementById('modalFooter'); f.innerHTML = '';
       f.style.justifyContent = centerFooter ? 'center' : 'flex-end';
