@@ -966,7 +966,7 @@ window.__previewStore = (function(){ var m={}; return {
     return function(){ var a = arguments; return impl[prop] ? impl[prop].apply(null, a) : ''; };
   }});
   var bar = document.createElement('div');
-  bar.textContent = '👁 معاينة حية تجريبية لنسخة v2026.207 — تصفح كل الصفحات، لا يتم تنفيذ أي تحويل';
+  bar.textContent = '👁 معاينة حية تجريبية لنسخة v2026.208 — تصفح كل الصفحات، لا يتم تنفيذ أي تحويل';
   bar.style.cssText = 'position:sticky;top:0;z-index:9999;background:#0F766E;color:#fff;text-align:center;font-weight:900;padding:8px;font-size:13px;font-family:sans-serif';
   document.addEventListener('DOMContentLoaded', function(){ document.body.prepend(bar); });
 })();
@@ -1197,8 +1197,9 @@ window.__previewStore = (function(){ var m={}; return {
             <span class="text-[10px] font-black text-emerald-400">ربح <span id="todayBoxProfit" class="mono-ltr">0 ل.س</span></span>
             <span id="todayBoxStatusRatio" class="text-[9px] font-bold text-slate-500">ناجحة: 0 | فاشلة: 0</span>
           </div>
-          <div class="grid grid-cols-1 gap-1.5" style="margin-top:5px;">
+          <div class="grid grid-cols-2 gap-1.5" style="margin-top:5px;">
             <button type="button" onclick="openTodayReport()" class="cyan-glow-btn rounded-lg px-1 py-1.5 text-[11px] font-black text-white">📊 التقرير</button>
+            <button type="button" onclick="askClearHistory()" title="تصفير السجل" class="rounded-lg px-1 py-1.5 text-[11px] font-black" style="background:#FFFFFF;color:#B91C1C;border:1.5px solid #EF4444;">🗑️ تصفير السجل</button>
           </div>
         </div>
         <!-- أزرار فرز الأجهزة داخل السجل -->
@@ -4835,6 +4836,27 @@ window.__previewStore = (function(){ var m={}; return {
     function toggleDebt(id) { const t = state.transactions.find(x => x.id === id); if (t) { t.isDebt = true; t.debtSettled = false; saveState(); renderHistory(); showToast('سُجّلت بالدين — لم يدفع بعد'); } }
     function setHistoryDebtOnly(v) { ui.historyDebtOnly = !!v; ui.historyShown = 60; renderHistory(); }
     function deleteTx(id) { state.transactions = state.transactions.filter(x => x.id !== id); saveState(); renderHistory(); }
+    // v208: clear log operations only; unsettled debts, customers, settings,
+    // activation and cloud/Bluetooth are untouched. Confirm first (white/black, short).
+    function askClearHistory() {
+      const all = state.transactions || [];
+      const keep = all.filter(t => t.isDebt && !t.debtSettled);
+      const clearable = all.length - keep.length;
+      if (!clearable) { showToast('لا توجد عمليات لتصفيرها'); return; }
+      openModal('تأكيد تصفير السجل',
+        '<div>سيُحذف <b>' + clearable + '</b> عملية من السجل نهائيًا.<br>تبقى الديون غير المسددة (' + keep.length + ') والزبائن والإعدادات كما هي.</div>',
+        [
+          { label: 'إلغاء', cls: 'rounded-xl px-4 py-1.5 text-xs font-black', style: 'background:#FFFFFF;color:#000000;border:1.5px solid #CBD5E1;', fn: closeModal },
+          { label: 'تصفير السجل', cls: 'rounded-xl px-4 py-1.5 text-xs font-black text-white', style: 'background:#B91C1C;', fn: () => {
+              state.transactions = (state.transactions || []).filter(t => t.isDebt && !t.debtSettled);
+              ui.historyShown = 60;
+              saveState(); closeModal(); renderHistory();
+              if (typeof renderRecentTransferredStrip === 'function') renderRecentTransferredStrip();
+              showToast('تم تصفير السجل ✓');
+            } }
+        ], true);
+    }
+    window.askClearHistory = askClearHistory;
     function shareHistoryTx(id) {
       const t = state.transactions.find(x => x.id === id);
       if (!t) return;
@@ -9311,8 +9333,8 @@ window.__previewStore = (function(){ var m={}; return {
     // with the store at habeb-center.pages.dev (updated on each store
     // release: versionCode/versionName/url). Checked at most once a day,
     // never on the transfer cloud, no forcing, dismissible per version.
-    const APP_VERSION_CODE = 196;
-    const APP_VERSION_NAME = '2026.207';
+    const APP_VERSION_CODE = 208;
+    const APP_VERSION_NAME = '2026.208';
     function maybeCheckAppUpdate() {
       try {
         const last = Number(state.settings && state.settings.lastUpdateCheckAt) || 0;
