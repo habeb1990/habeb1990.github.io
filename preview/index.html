@@ -953,7 +953,7 @@ window.__previewStore = (function(){ var m={}; return {
     return function(){ var a = arguments; return impl[prop] ? impl[prop].apply(null, a) : ''; };
   }});
   var bar = document.createElement('div');
-  bar.textContent = '👁 معاينة حية تجريبية لنسخة v2026.206 — تصفح كل الصفحات، لا يتم تنفيذ أي تحويل';
+  bar.textContent = '👁 معاينة حية تجريبية لنسخة v2026.207 — تصفح كل الصفحات، لا يتم تنفيذ أي تحويل';
   bar.style.cssText = 'position:sticky;top:0;z-index:9999;background:#0F766E;color:#fff;text-align:center;font-weight:900;padding:8px;font-size:13px;font-family:sans-serif';
   document.addEventListener('DOMContentLoaded', function(){ document.body.prepend(bar); });
 })();
@@ -4603,7 +4603,7 @@ window.__previewStore = (function(){ var m={}; return {
       const total = txs.reduce((a, b) => a + (b.sellPrice || 0), 0);
       const lines = [
         'سجل مبيعات الجهاز: ' + dn,
-        'عدد التحويلات: ' + txs.length,
+        'مجموع التحويلات: ' + txs.length,
         'الإجمالي: ' + formatNum(total) + ' ل.س',
         ...txs.slice(0, 25).map(t => '• ' + (t.phone || '') + (t.customerName ? ' (' + t.customerName + ')' : '') + ' — ' + (t.units || 0) + ' وحدة (' + formatNum(t.sellPrice) + ' ل.س)')
       ];
@@ -9123,7 +9123,7 @@ window.__previewStore = (function(){ var m={}; return {
       openModal('📊 تقرير اليوم', `
         <div class="space-y-1.5">
           ${row('التاريخ', r.dateStr, '#0F172A')}
-          ${row('عدد التحويلات', r.count + ' (ناجحة ' + r.okCount + ' | فاشلة ' + r.failCount + ')', '#0D9488')}
+          ${row('مجموع التحويلات', r.count + ' (ناجحة ' + r.okCount + ' | فاشلة ' + r.failCount + ')', '#0D9488')}
           ${row('مجموع الرصيد', formatNum(r.units) + ' وحدة', '#0D9488')}
           ${row('سيريتل / MTN', formatNum(r.sy) + ' / ' + formatNum(r.mtn) + ' ل.س', '#0F172A')}
           ${row('مجموع المبيعات', formatNum(r.sales) + ' ل.س', '#059669')}
@@ -9297,7 +9297,7 @@ window.__previewStore = (function(){ var m={}; return {
     // release: versionCode/versionName/url). Checked at most once a day,
     // never on the transfer cloud, no forcing, dismissible per version.
     const APP_VERSION_CODE = 196;
-    const APP_VERSION_NAME = '2026.206';
+    const APP_VERSION_NAME = '2026.207';
     function maybeCheckAppUpdate() {
       try {
         const last = Number(state.settings && state.settings.lastUpdateCheckAt) || 0;
